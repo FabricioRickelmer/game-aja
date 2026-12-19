@@ -81,6 +81,9 @@ func checar_ataque():
 	# Só ataca se apertar o botão E se a arma estiver VISÍVEL na mão dela
 	if Input.is_action_just_pressed("ataque_espada") and pivot_arma.visible:
 		atacar_espada()
+		
+	if Input.is_action_just_pressed("ataque_arco"):
+		atirar_arco()
 
 
 func atacar_espada():
