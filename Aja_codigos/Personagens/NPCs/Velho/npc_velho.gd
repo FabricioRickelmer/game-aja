@@ -1,49 +1,32 @@
-extends CharacterBody2D
-
-@export var velocidade: float = 40.0
-@onready var anim = $AnimatedSprite2D
-@onready var timer = $TimerAcao
-
-var direcao_atual: Vector2 = Vector2.ZERO
-var em_movimento: bool = false
+extends "res://Personagens/NPCs/npc_base.gd"
 
 func _ready() -> void:
-	# Assim que o NPC nasce, ele já toma a primeira decisão
-	escolher_nova_acao()
+	nome_npc = "Sábio de Skar"
+	falas = [
+		"Apenas unindo os quatro Fragmentos de Skar você poderá enfrentar o usurpador.",
+		"O Fogo queima inimigos, o Gelo os desacelera, o Raio atravessa alvos e a Água empurra todos para longe."
+	]
+	super._ready()
 
-func _physics_process(_delta: float) -> void:
-	if em_movimento:
-		velocity = direcao_atual * velocidade
-		move_and_slide()
-		atualizar_animacao()
-	else:
-		velocity = Vector2.ZERO
-		anim.stop() # Para a animação se não estiver andando
-
-func escolher_nova_acao() -> void:
-	# Sorteia aleatoriamente (50% de chance) se vai andar ou ficar parado
-	em_movimento = randi() % 2 == 0
-	
-	if em_movimento:
-		# Gera um vetor de direção aleatório (x e y entre -1.0 e 1.0)
-		direcao_atual = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)).normalized()
-		
-	# Define um tempo aleatório para a próxima decisão (ex: entre 1 e 3 segundos)
-	timer.start(randf_range(1.0, 3.0))
-
-func atualizar_animacao() -> void:
-	# Compara qual eixo tem o maior movimento para decidir qual animação tocar
-	if abs(direcao_atual.x) > abs(direcao_atual.y):
-		if direcao_atual.x > 0:
-			anim.play("andar_direita")
-		else:
-			anim.play("andar_esquerda")
-	else:
-		if direcao_atual.y > 0:
-			anim.play("andar_baixo")
-		else:
-			anim.play("andar_cima")
-
-func _on_timer_acao_timeout() -> void:
-	# Quando o tempo acaba, ele escolhe o que fazer de novo
-	escolher_nova_acao()
+func _preparar_falas() -> Array:
+	if not Global.velho_curou and _player:
+		var hc = _player.get_node_or_null("Componente_Vida")
+		if hc and hc.vida_atual < hc.vida_maxima:
+			Global.velho_curou = true
+			hc.curar(hc.vida_maxima)
+			AudioFX.tocar("cura", 0.02, 0.0)
+			EfeitosVisuais.criar_anel_expansao(get_tree(), _player.global_position + Vector2(0, 22), Color(0.4, 1.0, 0.6), 48.0)
+			return [
+				"Você está ferida, jovem guardiã. Deixe-me restaurar suas forças...",
+				"Sua vida foi completamente restaurada! Que Skar ilumine sua jornada."
+			]
+	if Global.fragmentos_coletados.size() >= 4:
+		return [
+			"Incrível! Você reuniu todos os Fragmentos de Skar!",
+			"A Lâmina Final agora brilha em suas mãos. O Reino de Nix está salvo!"
+		]
+	var faltam := 4 - Global.fragmentos_coletados.size()
+	return [
+		"Ainda faltam %d Fragmento(s) de Skar para completar a lenda." % faltam,
+		"Explore o Norte, o Leste, o Sul e o Extremo Leste. Os cristais brilham no seu minimapa [M]!"
+	]

@@ -4,19 +4,16 @@
 [ext_resource type="Texture2D" uid="uid://b5tbasiuseg7c" path="res://Itens/32x32/Pocao.png" id="2_y0fbl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_oqnmo"]
-radius = 11.0
+radius = 12.0
 
 [node name="ObjetoPocao" type="Area2D" unique_id=1734492215]
 script = ExtResource("1_w8tu6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=114913200]
-position = Vector2(164, 94)
 shape = SubResource("CircleShape2D_oqnmo")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=96000624]
-position = Vector2(163, 93)
-scale = Vector2(0.6562494, 0.6406246)
+scale = Vector2(0.7, 0.7)
 texture = ExtResource("2_y0fbl")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
-[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

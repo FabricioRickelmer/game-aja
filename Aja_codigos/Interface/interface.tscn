@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://b7tutd2cstcr0" path="res://Interface/Icone_mapa.png" id="4_u0f5l"]
 [ext_resource type="Texture2D" uid="uid://bjdpjeu0ete8q" path="res://Interface/Icone_moeda.png" id="5_u0f5l"]
 [ext_resource type="Texture2D" uid="uid://cf38ajouurefm" path="res://Interface/Icone_item.png" id="6_atg1x"]
-[ext_resource type="Script" uid="uid://dgjbjxttvigt8" path="res://Combate/Componente_Vida.gd" id="6_u0f5l"]
 [ext_resource type="Script" uid="uid://bh87ycnwd40r3" path="res://Interface/Pause_component.gd" id="7_atg1x"]
 [ext_resource type="Script" uid="uid://btdwsdb5tnsls" path="res://Interface/Volume_component.gd" id="8_jf3ry"]
 
@@ -27,16 +26,13 @@ theme = SubResource("Theme_u0f5l")
 script = ExtResource("1_q5xbw")
 
 [node name="Atalho_menu" type="HBoxContainer" parent="Interface_interacao" unique_id=1386691275]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.80100006
 anchor_top = 0.012
 anchor_right = 0.97900003
 anchor_bottom = 0.112
-offset_left = 0.079833984
-offset_top = 0.03999996
-offset_right = -114.34668
-offset_bottom = -35.960007
 scale = Vector2(1.5, 1.5)
 
 [node name="Botao_Invertario" type="MenuButton" parent="Interface_interacao/Atalho_menu" unique_id=1716644913]
@@ -52,16 +48,13 @@ layout_mode = 2
 icon = ExtResource("5_u0f5l")
 
 [node name="Atalhos_item" type="HBoxContainer" parent="Interface_interacao" unique_id=1633600822]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.75000006
 anchor_top = 0.869
 anchor_right = 0.984
 anchor_bottom = 0.97700006
-offset_left = -0.00012207031
-offset_top = -0.52001953
-offset_right = -149.28003
-offset_bottom = -39.160034
 scale = Vector2(1.5, 1.5)
 
 [node name="Botao_item1" type="MenuButton" parent="Interface_interacao/Atalhos_item" unique_id=580428778]
@@ -81,14 +74,12 @@ layout_mode = 2
 icon = ExtResource("6_atg1x")
 
 [node name="Barra_vida" type="HBoxContainer" parent="Interface_interacao" unique_id=418145156]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.528
-anchor_bottom = 0.096
-offset_right = -337.76
-offset_bottom = -34.68
-scale = Vector2(1.5, 1.5)
-script = ExtResource("6_u0f5l")
+layout_mode = 0
+offset_left = 22.0
+offset_top = 18.0
+offset_right = 340.0
+offset_bottom = 52.0
+scale = Vector2(1.4, 1.4)
 
 [node name="Coracao1" type="TextureRect" parent="Interface_interacao/Barra_vida" unique_id=122323620]
 layout_mode = 2
@@ -138,34 +129,37 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("7_atg1x")
 
 [node name="ColorRect" type="ColorRect" parent="Interface_menu" unique_id=181803336]
 layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.001
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -0.9140625
-color = Color(1, 1, 1, 0)
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.03, 0.09, 0.66)
 
 [node name="CenterContainer" type="CenterContainer" parent="Interface_menu" unique_id=170152916]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.994
-offset_right = 6.0
-offset_bottom = -0.5140381
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Interface_menu/CenterContainer" unique_id=465550741]
 layout_mode = 2
-
-[node name="Botao_menu" type="Button" parent="Interface_menu/CenterContainer/VBoxContainer" unique_id=1104004200]
-layout_mode = 2
-text = "Menu Principal"
+theme_override_constants/separation = 12
 
 [node name="Botao_salvar" type="Button" parent="Interface_menu/CenterContainer/VBoxContainer" unique_id=1204936123]
 layout_mode = 2
-text = "Salvar"
+text = "Salvar Progresso"
+
+[node name="Botao_menu" type="Button" parent="Interface_menu/CenterContainer/VBoxContainer" unique_id=1104004200]
+layout_mode = 2
+text = "Sair do Jogo"
 
 [node name="HSlider" type="HSlider" parent="Interface_menu/CenterContainer/VBoxContainer" unique_id=1921405590]
 layout_mode = 2

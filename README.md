@@ -1,34 +1,42 @@
-# Aja ⚔️
+# Aja: A Lenda de Skar ⚔️
 
-**Aja** é um jogo de ação e aventura em 2D com visão *top-down*, focado em explorar masmorras e mundos com uma protagonista destemida. Desenvolvido na **Godot Engine** para PC, o jogo apresenta um estilo visual colorido e cartunesco ambientado em um universo de fantasia medieval.
+**Aja** é um jogo de ação e aventura em 2D com visão *top-down* inspirado em Zelda, desenvolvido na **Godot Engine 4.7** (GDScript).
 
 ## 📖 História
 No reino de Nix, a jovem Aja vivia uma vida tranquila como guarda real. Tudo muda durante a coroação do príncipe August, quando um usurpador com poderes elementais ataca a cidade, causa o caos e destrói sua família.
 
-Movida pela vingança, Aja parte em uma jornada pelos quatro reinos elementais para encontrar os pedaços de **Skar**, um cajado lendário capaz de unir todos os poderes da natureza. Com ele, Aja poderá enfrentar o novo rei e libertar Nix de sua tirania.
+Movida pela coragem, Aja parte em uma jornada pelas regiões elementais para reunir os **4 Fragmentos de Skar**, capazes de restaurar a Lâmina Final e libertar Nix da tirania.
 
-## 🎮 Jogabilidade e Mecânicas
-O jogo possui uma estrutura de exploração semiaberta onde combate e progressão caminham juntos.
-* **Domínio dos Elementos:** Aja controla os poderes de Gelo, Fogo, Raio e Água, usando magias que interagem com o ambiente.
-* **Arsenal Variado:** Utilize espadas, arco e flecha, granadas e outros equipamentos encontrados pelo caminho.
-* **Exploração e Puzzles:** O mapa é dividido em quatro regiões elementais. O jogador deve superar obstáculos ambientais e resolver quebra-cabeças para acessar os castelos.
-* **Combate Dinâmico:** Um sistema preciso de colisão e combate, exigindo que o jogador aprenda padrões de ataque dos inimigos e enfrente batalhas desafiadoras contra chefes.
-
-## 👾 Inimigos
-* **Esqueletos:** Inimigos que variam conforme o elemento da região e podem atacar de curta ou longa distância.
-* **Slimes:** Criaturas gelatinosas que se movem de forma imprevisível através de pulos e investidas corporais.
+## ✨ Principais Recursos e Melhorias
+* **Combate Dinâmico e Responsivo:** Combo de espada em 3 golpes com golpe giratório finalizador, arco e flecha com mira direcional/mouse, knockback, frames de invencibilidade (i-frames), *hitstop*, *screen shake*, *flash* branco de impacto e números de dano flutuantes.
+* **4 Magias Elementais de Skar:** Alterne em tempo real entre **Fogo** (dano contínuo e explosão), **Gelo** (desaceleração), **Raio** (projétil perfurante veloz) e **Água** (onda tripla com alto repulsão).
+* **Esquiva Rápida (Dash):** Gasta estamina, concede invencibilidade temporária e deixa rastro fantasma.
+* **Inimigos Inteligentes e Variantes Regionais:**
+  * **Esqueletos:** Patrulham, mantêm distância ideal, telegrafam disparos e assumem variantes de Floresta, Gelo, Fogo e Água conforme a região.
+  * **Slimes:** Animação elástica, salto/investida contra Aja e drop de recompensas.
+* **NPCs Interativos e Missão Principal:** Converse com os moradores de Nix (`[F]`) para descobrir a história, receber flechas extras do Guarda Real ou ser curada pelo Sábio de Skar.
+* **Interface RPG Completa:** Tela inicial animada, corações estilo Zelda com pulso de vida baixa, barras de mana e estamina, hotbar de ações, inventário centralizado, minimapa expansível (`[M]`), notificações *toast*, diálogo com efeito máquina de escrever, telas de Game Over e Vitória.
+* **Áudio Procedural (SFX) + Música:** Bus separados para Música e SFX com sliders independentes no menu de pausa e sistema de **Salvar / Continuar** progresso (`ConfigFile`).
 
 ## ⌨️ Controles
-| Ação | Teclado | Controle (Gamepad) |
-| :--- | :--- | :--- |
-| **Movimentação** | `W` `A` `S` `D` | Analógico Esquerdo |
-| **Corrida / Esquiva** | `Espaço` | Botão `A` |
-| **Atalhos de Itens** | `1`, `2`, `3` | Botões `B`, `X`, `Y` |
+| Ação | Teclado / Mouse |
+| :--- | :--- |
+| **Movimentação** | `W` `A` `S` `D` ou Setas |
+| **Espada (Combo de 3)** | `J`, `Z` ou Clique Esquerdo |
+| **Arco e Flecha** | `K`, `X` ou Clique Direito |
+| **Magia Elemental de Skar** | `L`, `Q` ou `E` |
+| **Trocar Elemento** | `1` (Fogo), `2` (Gelo), `3` (Raio), `4` (Água) ou Scroll |
+| **Esquiva / Dash** | `Espaço` ou `Shift` |
+| **Usar Poção de Cura** | `C` ou `H` |
+| **Interagir com NPCs** | `F` |
+| **Inventário** | `I` ou `Tab` |
+| **Minimapa / Mapa** | `M` |
+| **Pausa / Salvar** | `Esc` |
 
 ## 🛠️ Tecnologias
-* **Motor:** Godot Engine (GDScript)
+* **Motor:** Godot Engine 4.7 (`GL Compatibility`)
+* **Linguagem:** GDScript
 * **Plataforma:** PC
-* **Modelo:** Free-to-Play
 
 ---
 *Projeto desenvolvido como parte do curso de Engenharia da Computação da Universidade Federal de Itajubá (UNIFEI).*

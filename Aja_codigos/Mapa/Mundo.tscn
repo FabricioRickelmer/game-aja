@@ -14571,19 +14571,16 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_3s637")
 sources/1 = SubResource("TileSetAtlasSource_sdox3")
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wgb56"]
-load_path = "res://.godot/imported/Sprite_Esqueleto_Floresta2.png-a5e445f398db46d30398a8c6abb3152c.ctex"
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_8j4oe"]
-atlas = SubResource("CompressedTexture2D_wgb56")
+atlas = ExtResource("5_4p74y")
 region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3s637"]
-atlas = SubResource("CompressedTexture2D_wgb56")
+atlas = ExtResource("5_4p74y")
 region = Rect2(0, 128, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sdox3"]
-atlas = SubResource("CompressedTexture2D_wgb56")
+atlas = ExtResource("5_4p74y")
 region = Rect2(64, 64, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_juqhj"]
@@ -16078,7 +16075,7 @@ position = Vector2(410, 743)
 [node name="ObjetoPocao" parent="." unique_id=1734492215 instance=ExtResource("27_0x7r3")]
 position = Vector2(-5, 1)
 
-[node name="Flechas" parent="." unique_id=1092598680 groups=["Aja"] instance=ExtResource("1_cattm")]
+[node name="Flechas" parent="." unique_id=1092598680 instance=ExtResource("1_cattm")]
 
 [node name="GeradordeItens" type="Node2D" parent="." unique_id=1961937518]
 script = ExtResource("28_0x7r3")
