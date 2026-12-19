@@ -509,14 +509,16 @@ func _atualizar_passos(delta: float) -> void:
 
 func _atualizar_bioma() -> void:
 	var novo_bioma := "Vila de Nix"
-	if global_position.y < -900.0:
-		novo_bioma = "Reino do Gelo"
-	elif global_position.x > 2600.0:
+	if global_position.x >= 9200.0 and global_position.y <= -600.0:
 		novo_bioma = "Reino do Fogo"
-	elif global_position.y > 1400.0:
+	elif global_position.x >= 4600.0:
+		novo_bioma = "Reino do Gelo"
+	elif global_position.x >= 2500.0:
+		novo_bioma = "Vila do Entroncamento"
+	elif global_position.y >= 1350.0:
 		novo_bioma = "Floresta de Skar"
-	elif global_position.x < -300.0:
-		novo_bioma = "Costa de Água"
+	elif global_position.y <= -480.0:
+		novo_bioma = "Cidadela Real de Nix"
 	if novo_bioma != _bioma_ultimo:
 		_bioma_ultimo = novo_bioma
 		Global.bioma_atual = novo_bioma

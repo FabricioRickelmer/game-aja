@@ -4,11 +4,13 @@ var pocao_cena: PackedScene = preload("res://objeto_pocao.tscn")
 var flecha_cena: PackedScene = preload("res://flechas.tscn")
 var moeda_cena: PackedScene = preload("res://moeda.tscn")
 var fragmento_cena: PackedScene = preload("res://fragmento_skar.tscn")
+var decorador_script: GDScript = preload("res://Mapa/DecoradorMundo.gd")
 
 @onready var lista_de_pontos: Array[Node] = $LocaisSeguros.get_children()
 
 func _ready() -> void:
 	randomize()
+	_iniciar_decorador_mundo()
 	if lista_de_pontos.is_empty():
 		return
 
@@ -19,6 +21,15 @@ func _ready() -> void:
 	gerar_itens(flecha_cena, 10, embaralhados)
 	gerar_itens(moeda_cena, 12, embaralhados)
 	_gerar_fragmentos_skar(embaralhados)
+
+func _iniciar_decorador_mundo() -> void:
+	var cena_atual = get_tree().current_scene
+	if cena_atual == null or cena_atual.has_node("DecoradorMundo"):
+		return
+	var dec := Node2D.new()
+	dec.name = "DecoradorMundo"
+	dec.set_script(decorador_script)
+	cena_atual.call_deferred("add_child", dec)
 
 func gerar_itens(cena_do_item: PackedScene, quantidade: int, pontos: Array) -> void:
 	if cena_do_item == null or pontos.is_empty():

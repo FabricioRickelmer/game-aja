@@ -50,10 +50,10 @@ func _configurar_referencias() -> void:
 	if get_tree().current_scene:
 		player = get_tree().current_scene.find_child("Aja", true, false)
 
-	if global_position.y < -800.0:
-		_cor_variante = Color(0.6, 0.92, 1.0, 1.0) # Slime de Gelo
-	elif global_position.x > 2500.0:
-		_cor_variante = Color(1.0, 0.52, 0.35, 1.0) # Slime de Fogo
+	if global_position.x >= 9200.0 and global_position.y <= -600.0:
+		_cor_variante = Color(1.0, 0.50, 0.34, 1.0) # Slime de Fogo
+	elif global_position.x >= 4600.0:
+		_cor_variante = Color(0.58, 0.92, 1.0, 1.0) # Slime de Gelo
 	if sprite:
 		sprite.modulate = _cor_variante
 

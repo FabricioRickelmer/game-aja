@@ -76,15 +76,15 @@ func _configurar_referencias() -> void:
 	_escolher_patrulha()
 
 func _definir_variante_por_regiao() -> void:
-	if global_position.y < -800.0:
-		_nome_variante = "Gelo"
-		_elemento_variante = Global.Elemento.GELO
-		_cor_variante = Color(0.68, 0.90, 1.0, 1.0)
-	elif global_position.x > 2500.0:
+	if global_position.x >= 9200.0 and global_position.y <= -600.0:
 		_nome_variante = "Fogo"
 		_elemento_variante = Global.Elemento.FOGO
-		_cor_variante = Color(1.0, 0.65, 0.48, 1.0)
-	elif global_position.x < -250.0:
+		_cor_variante = Color(1.0, 0.62, 0.44, 1.0)
+	elif global_position.x >= 4600.0:
+		_nome_variante = "Gelo"
+		_elemento_variante = Global.Elemento.GELO
+		_cor_variante = Color(0.66, 0.90, 1.0, 1.0)
+	elif global_position.y >= 1350.0:
 		_nome_variante = "Água"
 		_elemento_variante = Global.Elemento.AGUA
 		_cor_variante = Color(0.62, 0.78, 1.0, 1.0)
